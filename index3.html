@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventory Curator - Orders Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#556479",
+                        "inverse-primary": "#adc6ff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "secondary-fixed": "#d4e4fd",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface-variant": "#424754",
+                        "on-primary-fixed-variant": "#004395",
+                        "primary": "#0058be",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-fixed": "#001a42",
+                        "secondary-fixed-dim": "#b8c8e0",
+                        "error": "#ba1a1a",
+                        "tertiary": "#006947",
+                        "outline-variant": "#c2c6d6",
+                        "primary-container": "#2170e4",
+                        "outline": "#727785",
+                        "on-tertiary-container": "#f5fff6",
+                        "on-background": "#191c1e",
+                        "background": "#f7f9fb",
+                        "surface": "#f7f9fb",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#fefcff",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2d3133",
+                        "surface-dim": "#d8dadc",
+                        "surface-container": "#eceef0",
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-secondary-fixed-variant": "#39485c",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-fixed": "#0c1c2f",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#505f75",
+                        "tertiary-container": "#00855b",
+                        "surface-variant": "#e0e3e5",
+                        "surface-tint": "#005ac2",
+                        "on-surface": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#d1e1fa",
+                        "primary-fixed": "#d8e2ff",
+                        "tertiary-fixed": "#6ffbbe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- Sidebar (Shared Component SideNavBar) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900 flex flex-col py-6 px-4 gap-2 z-50">
+<div class="mb-8 px-2">
+<h1 class="text-lg font-black text-white">The Curator</h1>
+<p class="text-xs text-slate-400">Admin Console</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-all rounded-lg text-sm font-medium" href="index.html">
+<span class="material-symbols-outlined text-blue-500" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-all rounded-lg text-sm font-medium" href="index2.html">
+<span class="material-symbols-outlined text-blue-500" data-icon="inventory_2">inventory_2</span>
+                Products
+            </a>
+<!-- Active State Orders -->
+<a class="flex items-center gap-3 px-3 py-2 text-white bg-blue-600/10 rounded-lg border-l-4 border-blue-500 text-sm font-medium transition-all" href="index3.html">
+<span class="material-symbols-outlined text-blue-500" data-icon="shopping_cart">shopping_cart</span>
+                Orders
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-all rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-blue-500" data-icon="group">group</span>
+                Customers
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-all rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-blue-500" data-icon="assessment">assessment</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-all rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-blue-500" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-800">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-2.5 rounded-xl text-sm font-semibold shadow-lg shadow-primary/20 flex items-center justify-center gap-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                Add New SKU
+            </button>
+<div class="mt-6 flex items-center gap-3 px-2">
+<img alt="User Profile" class="w-10 h-10 rounded-full object-cover" data-alt="Close-up headshot of a professional business administrator in a modern office setting with warm natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxhheZ9978GNFscMOxYjLppOoXxwefKUotBVTx7tpxcH6u4WsS1hUtPLjBqoyZ6AB8oNF2JgLIsRItNVvli1YLYypaQ98tfwPAr790u64MMBoA7hO4zKsRi4yyDHy7jOvBAG3dbpHydqyfj8pZJ4GxGuL_LW97701Wd7rcIPDTHb1qJdKnZkC7_mMn28XLhkWx2yMNLIOfXi0kxc70vRkjoyl53zKTZ3vpzdPENaMEPjuqLCO-X3HBNUUJljdwDypeXNiFaS6eOCHT"/>
+<div class="overflow-hidden">
+<p class="text-sm font-bold text-white truncate">Marcus Chen</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-wider">Lead Curator</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- Top Navigation (Shared Component TopNavBar) -->
+<header class="w-full h-16 bg-[#f7f9fb] flex justify-between items-center px-8 sticky top-0 z-40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="Search orders, customers, or SKUs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-100 transition-colors text-on-surface-variant relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<button class="flex items-center gap-2 hover:bg-slate-100 p-1 pr-3 rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="account_circle">account_circle</span>
+<span class="text-sm font-medium">Account</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<section class="p-8 space-y-8">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-extrabold tracking-tight text-on-surface">Order Management</h2>
+<p class="text-on-surface-variant mt-1">Review and process your curated logistics chain.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 bg-surface-container-highest text-on-surface font-semibold rounded-xl text-sm transition-all hover:bg-surface-container-high active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+                        Export CSV
+                    </button>
+<button class="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-primary to-primary-container text-on-primary font-semibold rounded-xl text-sm shadow-xl shadow-primary/20 transition-all hover:brightness-110 active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="add_shopping_cart">add_shopping_cart</span>
+                        Create New Order
+                    </button>
+</div>
+</div>
+<!-- Metrics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-b-2 border-primary/10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/5 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="local_mall">local_mall</span>
+</div>
+<span class="text-[10px] font-bold text-tertiary px-2 py-1 bg-tertiary-fixed/20 rounded-full">+12%</span>
+</div>
+<p class="text-on-surface-variant text-xs font-semibold uppercase tracking-widest mb-1">Total Orders</p>
+<h3 class="text-3xl font-black text-on-surface">1,482</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-b-2 border-secondary-container/30">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container/20 rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-xs font-semibold uppercase tracking-widest mb-1">Pending Fulfillment</p>
+<h3 class="text-3xl font-black text-on-surface">43</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-b-2 border-error/10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-error-container/20 rounded-lg text-error">
+<span class="material-symbols-outlined" data-icon="keyboard_return">keyboard_return</span>
+</div>
+<span class="text-[10px] font-bold text-error px-2 py-1 bg-error-container/40 rounded-full">-3%</span>
+</div>
+<p class="text-on-surface-variant text-xs font-semibold uppercase tracking-widest mb-1">Returned Items</p>
+<h3 class="text-3xl font-black text-on-surface">18</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-b-2 border-tertiary/10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-container/10 rounded-lg text-tertiary">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-xs font-semibold uppercase tracking-widest mb-1">Avg. Order Value</p>
+<h3 class="text-3xl font-black text-on-surface">$248.50</h3>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-wrap gap-4 items-center">
+<div class="flex-1 min-w-[240px] relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm" data-icon="filter_list">filter_list</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface-container-lowest border-none rounded-xl text-sm focus:ring-1 focus:ring-primary outline-none" placeholder="Search by Order ID or Customer..." type="text"/>
+</div>
+<div class="flex gap-3">
+<select class="bg-surface-container-lowest border-none rounded-xl px-4 py-2.5 text-sm font-medium text-on-surface-variant focus:ring-1 focus:ring-primary outline-none cursor-pointer">
+<option>Status: All</option>
+<option>Pending</option>
+<option>Processing</option>
+<option>Completed</option>
+<option>Cancelled</option>
+</select>
+<select class="bg-surface-container-lowest border-none rounded-xl px-4 py-2.5 text-sm font-medium text-on-surface-variant focus:ring-1 focus:ring-primary outline-none cursor-pointer">
+<option>Date Range: Last 30 Days</option>
+<option>Today</option>
+<option>Yesterday</option>
+<option>Last 7 Days</option>
+<option>Custom Range</option>
+</select>
+<button class="p-2.5 bg-surface-container-lowest text-on-surface-variant rounded-xl hover:bg-white transition-colors">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+</button>
+</div>
+</div>
+<!-- Orders Table Container -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-xl shadow-black/[0.02] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-5 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Order ID</th>
+<th class="px-6 py-5 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Date &amp; Time</th>
+<th class="px-6 py-5 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Customer</th>
+<th class="px-6 py-5 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Items</th>
+<th class="px-6 py-5 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Total</th>
+<th class="px-6 py-5 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Status</th>
+<th class="px-6 py-5 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-primary">#ORD-8825</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">Oct 24, 2023</p>
+<p class="text-xs text-on-surface-variant">02:45 PM</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Customer" class="w-8 h-8 rounded-full object-cover" data-alt="Professional portrait of a woman with a friendly expression, soft lighting, clean studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_smsWTBguoQJwUSJ5G74iYDm6--HGqxk3AUCfudptdb9_URuwjKeYC8u6kTELGy7-6R_3c9OiDR4dFauzlKQW3KDfDEHLLlsIaHRO4zw2o4vm8_meu6_Vh3zyFBM5ZNgLCJQYndVmf7Xx9vJtvDEoGU9x2wPJf3CRXGTLcgxpcl3XOxKWtZMvwP2xZo-eAa_iaOySQtIntPRQrbIeDpyCrAdkT6kTIjnkDJICgwy5NK0WuPa9fRyqz62vTlEm7KJIRQS8HMUs2MwO"/>
+<p class="text-sm font-medium text-on-surface">Elena Rodriguez</p>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-on-surface-variant">3 items</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-on-surface">$1,240.00</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-xs font-bold status-pill-success">Completed</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-primary">#ORD-8824</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">Oct 24, 2023</p>
+<p class="text-xs text-on-surface-variant">01:12 PM</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Customer" class="w-8 h-8 rounded-full object-cover" data-alt="Modern close-up of a smiling young man in creative attire with warm afternoon sunlight on his face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd9G_lSh1nRGsH55a0bvNn52SIxCRmO9F-c4VUZRwB33AbAlcLAWcrcOtxiZlK-75VXIa457NIFE9JFa3yscGBUr4mYyIOe3FR_c46P_P8lnzPxkDHgxMJxDCOr32QA2aFqcX0oQ9eGY_6FyEHlClXQX3nEy0VlivrrXkj7-AAN6RZ8MJQAT_xuLTYaRR5mPkJMnddPigM4yUFmyqi-T95HdKmx0jHKtVwrG4JauKkEPYY-7UPMfOZt1uuqH7ZboEMw22jYmHoYyMi"/>
+<p class="text-sm font-medium text-on-surface">Julian Vane</p>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-on-surface-variant">1 item</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-on-surface">$89.99</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-secondary-container/40 text-on-secondary-container">Processing</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-primary">#ORD-8823</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">Oct 23, 2023</p>
+<p class="text-xs text-on-surface-variant">11:05 AM</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Customer" class="w-8 h-8 rounded-full object-cover" data-alt="Candid portrait of a professional woman wearing glasses in a brightly lit architectural office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrHdpEveFzWEiKYQfxqa7UC6Nsye6mMfi4MrgeTYMiz1jLvybNf6DCY4ynCSqjxYOrsRRhKKo6Rv4oTfiJtRv-VIzuADiVrPcrb0v8RpgfGgim3KHBtvwT_RS8u-sNHUW5RUoiILLchiBoIG4NturE9Cck5G8_8bW1jpIoEWPk0FzAlPEZ5iyJhtEGDO44g98SRhEeFr_dPpONnFHo4T8TjfNwAWnaxnmlJzLcoEAz6WvBIHOUqL_NQCHD9JhC8xzSzikSvQzxCaNy"/>
+<p class="text-sm font-medium text-on-surface">Sarah Jenkins</p>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-on-surface-variant">5 items</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-on-surface">$542.15</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-xs font-bold status-pill-warning">Pending</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-primary">#ORD-8822</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">Oct 23, 2023</p>
+<p class="text-xs text-on-surface-variant">09:30 AM</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Customer" class="w-8 h-8 rounded-full object-cover" data-alt="Detailed close-up of a middle-aged man with salt and pepper beard, thoughtful expression, outdoors at dawn" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDo4vmVZws4bGaMSPR1nKI6wsAHDvUm9nh1fWghcrQUzETQv1EdEA4no13Gv-YJR5Not6lrdseGqpCEoxcbw5ilsYGVUyG9EhXnVf8COSXrCeM4Z5MytI7lzkON75Tu-miCW4Tqk66uA4rEtJssWmIShQNc1BjiXJCNGoOz60obxefGBdxuf1STnn_xeqFQNoa2E_iZ6TfEjsxeA26YGlk7POUeCcvLP0PxMWd7n0I_1eDevxnIBGXUwkg5LJrq4VuRXxJm52EnN3_u"/>
+<p class="text-sm font-medium text-on-surface">Thomas Wright</p>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-on-surface-variant">2 items</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-on-surface">$310.00</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-xs font-bold status-pill-error">Cancelled</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-5 flex items-center justify-between border-t border-surface-container">
+<p class="text-sm text-on-surface-variant">Showing <span class="font-bold text-on-surface">1-10</span> of <span class="font-bold text-on-surface">458</span> orders</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-primary text-on-primary font-bold shadow-lg shadow-primary/20">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container-low text-on-surface transition-colors font-medium">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container-low text-on-surface transition-colors font-medium">3</button>
+<span class="w-10 h-10 flex items-center justify-center text-outline">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container-low text-on-surface transition-colors font-medium">45</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

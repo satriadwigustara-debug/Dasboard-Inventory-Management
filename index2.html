@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Products Management - Inventory Curator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d8dadc",
+                        "inverse-primary": "#adc6ff",
+                        "tertiary": "#006947",
+                        "secondary": "#505f75",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#fefcff",
+                        "surface-tint": "#005ac2",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-surface-variant": "#424754",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-secondary-fixed-variant": "#39485c",
+                        "surface-container-low": "#f2f4f6",
+                        "on-background": "#191c1e",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#b8c8e0",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-fixed": "#0c1c2f",
+                        "surface-bright": "#f7f9fb",
+                        "surface": "#f7f9fb",
+                        "on-tertiary-container": "#f5fff6",
+                        "tertiary-container": "#00855b",
+                        "primary-container": "#2170e4",
+                        "outline-variant": "#c2c6d6",
+                        "on-primary-fixed": "#001a42",
+                        "surface-container-high": "#e6e8ea",
+                        "outline": "#727785",
+                        "background": "#f7f9fb",
+                        "secondary-container": "#d1e1fa",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed": "#002113",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#6ffbbe",
+                        "primary-fixed-dim": "#adc6ff",
+                        "secondary-fixed": "#d4e4fd",
+                        "on-secondary-container": "#556479",
+                        "primary-fixed": "#d8e2ff",
+                        "surface-container": "#eceef0",
+                        "primary": "#0058be",
+                        "on-surface": "#191c1e",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- SideNavBar (Authority: Shared Components JSON) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900 flex flex-col py-6 px-4 gap-2 z-50">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black text-white">The Curator</h1>
+<p class="text-xs text-slate-400 uppercase tracking-widest font-bold">Admin Console</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-all group duration-150" href="index.html">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white bg-blue-600/10 rounded-lg border-l-4 border-blue-500 transition-all group duration-150" href="index2.html">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">inventory_2</span>
+<span class="text-sm font-medium">Products</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-all group duration-150" href="index3.html">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">shopping_cart</span>
+<span class="text-sm font-medium">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-all group duration-150" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">group</span>
+<span class="text-sm font-medium">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-all group duration-150" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">assessment</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-all group duration-150" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full py-3 px-4 bg-gradient-to-r from-primary to-primary-container text-white rounded-xl text-sm font-bold shadow-lg shadow-blue-500/20 active:scale-95 duration-150 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                Add New SKU
+            </button>
+</div>
+</aside>
+<main class="ml-64 min-h-screen">
+<!-- TopNavBar (Authority: Shared Components JSON) -->
+<header class="w-full h-16 bg-[#f7f9fb] flex justify-between items-center px-8 sticky top-0 z-40">
+<div class="flex items-center gap-8 flex-1">
+<span class="text-xl font-bold tracking-tight text-slate-800">Inventory Curator</span>
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-surface-container border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Global search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 transition-colors rounded-full active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-surface-container">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-on-surface">Alex Rivera</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Inventory Lead</p>
+</div>
+<button class="text-slate-800">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<!-- Summary Metrics Section (Bento Grid Style) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none shadow-sm flex flex-col justify-between group hover:bg-primary transition-all duration-300">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-blue-50 text-primary rounded-lg group-hover:bg-white/20 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">inventory_2</span>
+</span>
+<span class="text-[10px] font-bold text-on-surface-variant group-hover:text-white/60 tracking-widest uppercase">Total SKUs</span>
+</div>
+<div class="mt-4">
+<h2 class="text-3xl font-black text-on-surface group-hover:text-white">1,284</h2>
+<p class="text-xs text-tertiary font-semibold mt-1 group-hover:text-white/80">+12% from last month</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-amber-50 text-amber-600 rounded-lg">
+<span class="material-symbols-outlined">warning</span>
+</span>
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Low Stock Alerts</span>
+</div>
+<div class="mt-4">
+<h2 class="text-3xl font-black text-on-surface">24</h2>
+<p class="text-xs text-error font-semibold mt-1">Requires attention</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-red-50 text-error rounded-lg">
+<span class="material-symbols-outlined">error</span>
+</span>
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Out of Stock</span>
+</div>
+<div class="mt-4">
+<h2 class="text-3xl font-black text-on-surface">08</h2>
+<p class="text-xs text-on-surface-variant mt-1">Items currently unavailable</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-emerald-50 text-tertiary rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</span>
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Total Value</span>
+</div>
+<div class="mt-4">
+<h2 class="text-3xl font-black text-on-surface">$2.4M</h2>
+<p class="text-xs text-tertiary font-semibold mt-1">Live valuation</p>
+</div>
+</div>
+</section>
+<!-- Table & Filters Section -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Filter Bar -->
+<div class="p-6 flex flex-col md:flex-row gap-4 items-center justify-between bg-surface-container-low/50">
+<div class="flex items-center gap-4 w-full md:w-auto">
+<div class="relative w-full md:w-72">
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-2.5 pl-4 text-sm shadow-sm focus:ring-2 focus:ring-primary/20" placeholder="Search product name or SKU..." type="text"/>
+</div>
+<select class="bg-surface-container-lowest border-none rounded-lg py-2.5 pl-4 pr-10 text-sm shadow-sm focus:ring-2 focus:ring-primary/20 appearance-none">
+<option>All Categories</option>
+<option>Electronics</option>
+<option>Furniture</option>
+<option>Apparel</option>
+</select>
+<select class="bg-surface-container-lowest border-none rounded-lg py-2.5 pl-4 pr-10 text-sm shadow-sm focus:ring-2 focus:ring-primary/20 appearance-none">
+<option>Status: All</option>
+<option>In Stock</option>
+<option>Low Stock</option>
+<option>Out of Stock</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2.5 text-on-surface-variant bg-surface-container-lowest rounded-lg shadow-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg">tune</span>
+</button>
+<button class="p-2.5 text-on-surface-variant bg-surface-container-lowest rounded-lg shadow-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+</button>
+</div>
+</div>
+<!-- Product Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/30 border-b border-surface-container">
+<th class="px-6 py-4 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest">Product</th>
+<th class="px-6 py-4 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest">SKU</th>
+<th class="px-6 py-4 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest">Category</th>
+<th class="px-6 py-4 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest text-center">Stock Level</th>
+<th class="px-6 py-4 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest">Price</th>
+<th class="px-6 py-4 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Product Row 1 -->
+<tr class="hover:bg-surface-container-low/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="minimalist professional watch on a clean white background with soft shadows and elegant lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuZldqF5fmO0lNi7a2h-VehJ82ojBNGU0oNQVZjurpUU9_PP4j19qiQtZawvK_0NOKtpoBaJCO-CYZ5SsVIh282YrGi2Fmv_Xhdmwx2revBl2qLDFDPceTZuoD1DPPiQw60YkZOfxmOIOSrq6tNrEVBDoUs_qYjw6T6JSmXiX3EnI-8sRwdHeWqUvc4w25SmZDvFRn7lojeJYLBhpP-7djTyNBeM5yEMBw9t9p5u1dHRy-2fxPqPt04i6BNSFl3xwiIIAzbUPmi5uW"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">Chronos Precision Watch</p>
+<p class="text-xs text-on-surface-variant">Silver Edition / Leather Strap</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<code class="text-xs bg-surface-container-high px-2 py-1 rounded font-mono text-on-secondary-fixed-variant">WTCH-2024-SIL</code>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-on-surface-variant">Electronics</span>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex flex-col items-center gap-1">
+<span class="px-3 py-1 bg-tertiary/10 text-tertiary text-[10px] font-bold rounded-full uppercase">In Stock</span>
+<span class="text-[10px] font-medium text-on-surface-variant">142 units</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm font-bold text-on-surface">$299.00</p>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Product Row 2 -->
+<tr class="hover:bg-surface-container-low/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="premium over-ear noise cancelling headphones in matte black finish on studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVkQ7f0nRBWFLSw61XpScaiNfh0UWBjee-Mp6qC-FrwLZIZBi8Axkj97k05i_ZSTT-snvBGd52q7B9jP7g1SkXcljtpzpqgZhs59W17rQSnLbH4QfMVRwJF6CwcMesuDxmMyTDaqlEedBG_Wzzq6M3ggYC7qPZyfb--O-yE99DfxbvQVO22MlRA0B0qlsRPcu3AP-qe0glTyfK1m4j_FCfbJJh6jgDvDNl9oUyJpy9tGMwB6mGswSFvf46A-EftNdiaFu6odXcbX_F"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">SonicPure Headphones</p>
+<p class="text-xs text-on-surface-variant">Active Noise Cancelling</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<code class="text-xs bg-surface-container-high px-2 py-1 rounded font-mono text-on-secondary-fixed-variant">AUD-SNCP-BK</code>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-on-surface-variant">Electronics</span>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex flex-col items-center gap-1">
+<span class="px-3 py-1 bg-amber-100 text-amber-700 text-[10px] font-bold rounded-full uppercase">Low Stock</span>
+<span class="text-[10px] font-medium text-amber-700">12 units left</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm font-bold text-on-surface">$185.50</p>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Product Row 3 -->
+<tr class="hover:bg-surface-container-low/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="vibrant red athletic running shoe isolated on white background high resolution professional product shot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0A2d1nz3BFwkvEvTguwvZU1CsE4UEPJsbYqW1RftfCz3dAYU5PNe8H6fV9Wd6a4kcwK09cOJ7fUEsmAVG9kkQgG8O2ZXWJVHECZO_222OACRpRzuzQXpIFiJlMreYO31wXl2DBDDshor9FZ9RAPjZk9LNWdDEQJZBGploI49HeylsfKYIuj19FZ1JuZldgRGzS4nZ9ROwJ6ziX6oqfXk-pa7bOr90-PqV1HNgD22jMqx6aiK-l0-ImTxdyJmVWdUtpYsoD4Ck-CF-"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">AeroStride Sneakers</p>
+<p class="text-xs text-on-surface-variant">Performance Series / Crimson</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<code class="text-xs bg-surface-container-high px-2 py-1 rounded font-mono text-on-secondary-fixed-variant">SHOE-ASTR-RED</code>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-on-surface-variant">Apparel</span>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex flex-col items-center gap-1">
+<span class="px-3 py-1 bg-error-container text-error text-[10px] font-bold rounded-full uppercase">Out of Stock</span>
+<span class="text-[10px] font-medium text-error">0 units</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm font-bold text-on-surface">$120.00</p>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Product Row 4 -->
+<tr class="hover:bg-surface-container-low/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional condenser microphone for recording and podcasting with gold mesh accent" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOKkDnUEN88IbC_rAmAM4ThgTAxiRT34wXUXENyk-MDYh-W_z50Gfbuhxuhg3f7ebOhCdPo9_YXR2PuFXPeMOekb1u-71rMME2LdqC7ngTVhnPTdK6FDGOEvYaZ3pcdcuA6a-sZEoktvoW8Gab9JwUh_2qrzzjPAGh6oCP5HRqyN-V_fRqC3I4BLi0gWn5gF4NhuDsxZ3vaf_HtoruCQI4EeC42Eroj6aJ1QYDscSHi0BWbIWMecFHCpbWjdQSfvBUmzPTi6Zxb0LH"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">VocalMaster Mic</p>
+<p class="text-xs text-on-surface-variant">Studio Recording / XLR</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<code class="text-xs bg-surface-container-high px-2 py-1 rounded font-mono text-on-secondary-fixed-variant">MIC-VOM-GOL</code>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-on-surface-variant">Electronics</span>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex flex-col items-center gap-1">
+<span class="px-3 py-1 bg-tertiary/10 text-tertiary text-[10px] font-bold rounded-full uppercase">In Stock</span>
+<span class="text-[10px] font-medium text-on-surface-variant">58 units</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm font-bold text-on-surface">$450.00</p>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 border-t border-surface-container flex items-center justify-between">
+<p class="text-xs text-on-surface-variant font-medium">Showing <span class="text-on-surface font-bold">1 - 4</span> of 1,284 products</p>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-white text-xs font-bold shadow-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors text-xs font-bold">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors text-xs font-bold">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB for quick access (Hidden on desktop as CTA is in sidebar) -->
+<button class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined">add</span>
+</button>
+</body></html>

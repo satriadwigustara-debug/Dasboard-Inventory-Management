@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Curator | Inventory Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#b8c8e0",
+                    "outline-variant": "#c2c6d6",
+                    "tertiary": "#006947",
+                    "surface": "#f7f9fb",
+                    "primary-container": "#2170e4",
+                    "on-background": "#191c1e",
+                    "on-tertiary-container": "#f5fff6",
+                    "outline": "#727785",
+                    "background": "#f7f9fb",
+                    "on-primary-container": "#fefcff",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#adc6ff",
+                    "on-secondary-container": "#556479",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "secondary-fixed": "#d4e4fd",
+                    "inverse-on-surface": "#eff1f3",
+                    "primary": "#0058be",
+                    "on-primary-fixed": "#001a42",
+                    "on-primary-fixed-variant": "#004395",
+                    "on-surface-variant": "#424754",
+                    "tertiary-container": "#00855b",
+                    "surface-tint": "#005ac2",
+                    "surface-variant": "#e0e3e5",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#505f75",
+                    "on-surface": "#191c1e",
+                    "tertiary-fixed": "#6ffbbe",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#d1e1fa",
+                    "primary-fixed": "#d8e2ff",
+                    "error-container": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-container": "#eceef0",
+                    "surface-bright": "#f7f9fb",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-secondary-fixed-variant": "#39485c",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-tertiary-fixed": "#002113",
+                    "on-secondary-fixed": "#0c1c2f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 flex justify-between items-center px-6 py-4 bg-[#f7f9fb] dark:bg-slate-950 font-inter text-on-surface-variant">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#0058be] dark:text-blue-400 p-2 hover:bg-[#eceef0] dark:hover:bg-slate-800 transition-colors rounded-full lg:hidden">menu</button>
+<h1 class="text-xl font-bold tracking-tight text-[#0058be] dark:text-blue-400">The Curator</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 items-center mr-6">
+<span class="text-[#0058be] font-semibold cursor-pointer">Dashboard</span>
+<span class="text-[#424754] dark:text-slate-400 hover:bg-[#eceef0] transition-colors cursor-pointer px-2 py-1 rounded">Inventory</span>
+<span class="text-[#424754] dark:text-slate-400 hover:bg-[#eceef0] transition-colors cursor-pointer px-2 py-1 rounded">Analytics</span>
+</div>
+<button class="material-symbols-outlined p-2 hover:bg-[#eceef0] rounded-full">search</button>
+<button class="material-symbols-outlined p-2 hover:bg-[#eceef0] rounded-full">notifications</button>
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold border-2 border-white overflow-hidden">
+<img alt="Admin Profile" data-alt="Professional headshot of a business manager in a studio setting with soft lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtwz3BMJ6fvEChetx7StXsjkgGp7aHMwILa1Lz9cJya79iqPDpr-aSAYeQYUj7997FLXTTxYR7xdIvEHQMZpJBwqM5iDRRxSxLLXTNhTPE8xVGaWg9fYevBjS63vAN6Q0g8hYewZkpAU_VoRcQNkUM9PKRD4DALn2WT4PoamXHBKTQJuomrCN78MWRaH-CqCHSURadclR3l_yPUU6DyvbpggbgZkm2KSEJR0LLYzq9CaaGwuwScz24QeNmFWLL74hEpYBTbokJq_Uf"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- NavigationDrawer (Sidebar) -->
+<aside class="hidden lg:flex flex-col gap-2 py-8 pr-4 h-screen w-64 sticky left-0 top-0 bg-[#eceef0] dark:bg-slate-900 border-r-0">
+<div class="px-6 mb-8">
+<h2 class="text-lg font-black text-[#0058be]">Inventory Management</h2>
+</div>
+<nav class="flex flex-col gap-1">
+<!-- Dashboard Active -->
+<a class="flex items-center gap-3 px-6 py-3 bg-white dark:bg-slate-800 text-[#0058be] rounded-r-full font-bold shadow-sm transition-transform duration-200 ease-in-out" href="index.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-inter text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-[#424754] dark:text-slate-400 hover:text-[#0058be] hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all rounded-r-full" href="index2.html">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-inter text-sm font-medium">Products</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-[#424754] dark:text-slate-400 hover:text-[#0058be] hover:bg-white/50 transition-all rounded-r-full" href="index3.html">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-inter text-sm font-medium">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-[#424754] dark:text-slate-400 hover:text-[#0058be] hover:bg-white/50 transition-all rounded-r-full" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-inter text-sm font-medium">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-[#424754] dark:text-slate-400 hover:text-[#0058be] hover:bg-white/50 transition-all rounded-r-full" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-inter text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-[#424754] dark:text-slate-400 hover:text-[#0058be] hover:bg-white/50 transition-all rounded-r-full" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-inter text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-6 py-4">
+<div class="bg-primary/5 rounded-xl p-4 border border-primary/10">
+<p class="text-xs font-bold text-primary mb-1">PRO PLAN</p>
+<p class="text-[10px] text-on-surface-variant mb-3">You've used 82% of storage.</p>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 82%"></div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-4 md:p-8 space-y-8 bg-surface overflow-x-hidden">
+<!-- Quick Actions Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-3xl font-extrabold tracking-tight text-on-surface mb-1">Overview</h2>
+<p class="text-on-surface-variant font-medium">Welcome back, here is what's happening today.</p>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-highest text-on-surface rounded-xl font-semibold transition-all active:scale-95 text-sm">
+<span class="material-symbols-outlined text-lg">file_upload</span>
+                        Export Report
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-secondary-container text-on-secondary-container rounded-xl font-semibold transition-all active:scale-95 text-sm">
+<span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+                        Create Order
+                    </button>
+<button class="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-primary to-primary-container text-white rounded-xl font-bold shadow-lg shadow-primary/20 transition-all active:scale-95 text-sm">
+<span class="material-symbols-outlined text-lg">add</span>
+                        Add Product
+                    </button>
+</div>
+</div>
+<!-- Summary Cards Row (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col justify-between group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary/10 rounded-xl text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="flex items-center gap-1 text-tertiary font-bold text-xs bg-tertiary/10 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                            12%
+                        </span>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-1">Total Revenue</p>
+<p class="text-2xl font-black text-on-surface">$45,200.00</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary/10 rounded-xl text-secondary">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<span class="flex items-center gap-1 text-tertiary font-bold text-xs bg-tertiary/10 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                            5%
+                        </span>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-1">Orders Today</p>
+<p class="text-2xl font-black text-on-surface">124</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-tertiary/10 rounded-xl text-tertiary">
+<span class="material-symbols-outlined">inventory</span>
+</div>
+<span class="flex items-center gap-1 text-on-surface-variant font-bold text-xs bg-surface-container/50 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-xs">remove</span>
+                            0%
+                        </span>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-1">Active Products</p>
+<p class="text-2xl font-black text-on-surface">1,240</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary-container/10 rounded-xl text-primary-container">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="flex items-center gap-1 text-tertiary font-bold text-xs bg-tertiary/10 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                            3%
+                        </span>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-1">Total Customers</p>
+<p class="text-2xl font-black text-on-surface">892</p>
+</div>
+</div>
+</div>
+<!-- Main Data Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Sales Trends Card (2/3 width) -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/15">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Sales Trends</h3>
+<p class="text-sm text-on-surface-variant">Performance over the current month</p>
+</div>
+<select class="bg-surface-container-low border-none rounded-lg text-sm font-semibold focus:ring-2 focus:ring-primary">
+<option>Last 30 Days</option>
+<option>Last 7 Days</option>
+</select>
+</div>
+<div class="h-64 w-full flex items-end justify-between gap-2 px-2">
+<!-- Simulated Chart -->
+<div class="flex-1 bg-primary/10 rounded-t-lg transition-all hover:bg-primary/30" style="height: 40%"></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg transition-all hover:bg-primary/30" style="height: 60%"></div>
+<div class="flex-1 bg-primary/15 rounded-t-lg transition-all hover:bg-primary/30" style="height: 55%"></div>
+<div class="flex-1 bg-primary/40 rounded-t-lg transition-all hover:bg-primary/30" style="height: 80%"></div>
+<div class="flex-1 bg-primary/25 rounded-t-lg transition-all hover:bg-primary/30" style="height: 45%"></div>
+<div class="flex-1 bg-primary/50 rounded-t-lg transition-all hover:bg-primary/30" style="height: 90%"></div>
+<div class="flex-1 bg-primary/35 rounded-t-lg transition-all hover:bg-primary/30" style="height: 70%"></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg transition-all hover:bg-primary/30" style="height: 60%"></div>
+<div class="flex-1 bg-primary/10 rounded-t-lg transition-all hover:bg-primary/30" style="height: 30%"></div>
+<div class="flex-1 bg-primary/60 rounded-t-lg transition-all hover:bg-primary/30" style="height: 100%"></div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] font-bold text-on-surface-variant/50 uppercase tracking-widest">
+<span>Week 1</span>
+<span>Week 2</span>
+<span>Week 3</span>
+<span>Week 4</span>
+</div>
+</div>
+<!-- Product Breakdown (Donut Simulation) -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col">
+<h3 class="text-xl font-bold text-on-surface mb-2">Categories</h3>
+<p class="text-sm text-on-surface-variant mb-8">Stock distribution</p>
+<div class="relative w-48 h-48 mx-auto mb-8">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="24"></circle>
+<circle class="text-primary" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502" stroke-dashoffset="150" stroke-width="24"></circle>
+<circle class="text-tertiary" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502" stroke-dashoffset="350" stroke-width="24"></circle>
+<circle class="text-secondary-fixed-dim" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502" stroke-dashoffset="450" stroke-width="24"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-black">1,240</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Total Items</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="font-medium">Electronics</span>
+</div>
+<span class="font-bold">45%</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<span class="font-medium">Apparel</span>
+</div>
+<span class="font-bold">30%</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary-fixed-dim"></div>
+<span class="font-medium">Home &amp; Decor</span>
+</div>
+<span class="font-bold">15%</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-surface-container-high"></div>
+<span class="font-medium">Beauty</span>
+</div>
+<span class="font-bold">10%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Recent Orders & Top Selling -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Recent Orders Table -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/15 overflow-hidden">
+<div class="p-6 border-b border-surface-container flex items-center justify-between">
+<h3 class="text-xl font-bold text-on-surface">Recent Orders</h3>
+<button class="text-primary font-bold text-sm hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low/50 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">
+<tr>
+<th class="px-6 py-4">Order ID</th>
+<th class="px-6 py-4">Customer</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4 font-bold text-sm text-primary">#ORD-8821</td>
+<td class="px-6 py-4 text-sm font-medium">Alex Rivera</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold bg-tertiary/10 text-tertiary uppercase">Completed</span>
+</td>
+<td class="px-6 py-4 text-sm font-black text-right">$249.50</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4 font-bold text-sm text-primary">#ORD-8822</td>
+<td class="px-6 py-4 text-sm font-medium">Sarah Jenkins</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold bg-primary/10 text-primary uppercase">Processing</span>
+</td>
+<td class="px-6 py-4 text-sm font-black text-right">$1,120.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4 font-bold text-sm text-primary">#ORD-8823</td>
+<td class="px-6 py-4 text-sm font-medium">Michael Chen</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold bg-secondary-container text-on-secondary-container uppercase">Pending</span>
+</td>
+<td class="px-6 py-4 text-sm font-black text-right">$45.99</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4 font-bold text-sm text-primary">#ORD-8824</td>
+<td class="px-6 py-4 text-sm font-medium">Elena Rodriguez</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold bg-error/10 text-error uppercase">Cancelled</span>
+</td>
+<td class="px-6 py-4 text-sm font-black text-right">$89.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Top Selling Products -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/15">
+<h3 class="text-xl font-bold text-on-surface mb-6">Top Performers</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Product One" data-alt="Close up of a sleek modern white minimalist watch with leather strap on a clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrOMjiQIIOIQzZm25RARROKQ9ppp4lExVu8KZ0HnsqN8wkx1gdnc-O3N-BAYGcmGXNXXKmq11OpX8WF4KZEjNbq9z4wVcAYPqt2m93ac5kSwfjjD_zAsNKWfe3FB_Xuf4xebM1xldd4jIma57s77F9IhRzDgWbHL_EApVbbl4jMmN04_0LJR4EQCe8nyGcxND1KewB7-abMEeZcEwAPUWc0Wm3MAkRq3FzUZ20KiXMiRMPFRLo8Ero9-rsdFNQgZVHOgAMNCOoHv8U"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface leading-tight">Vanguard Watch</p>
+<p class="text-[10px] text-on-surface-variant font-medium">SKU: VW-001</p>
+</div>
+</div>
+<span class="text-sm font-black">$12.4k</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 85%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Product Two" data-alt="Premium wireless headphones resting on a wooden table with soft focus studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCIMc672WZskV-imdqWyfSAcAU-lxM2QvnAO2V9L1I_0LoFiPmi5eIgLTiVnqaYNGhmDVoiKjXLs6_92TLLdrS0KxT7U-F3xogQi1nuXtiuPuYB1NEEIrBNTFufCTFrN1luM1oKm-vohdLrSuPYStWBrBZXoPjXyMiSTbWPZxecPSOKXsan6aSoNTqJPoddz_SVj3qJLGBucuHqpQUIuTDrC6BY-m36VvnkwgO-PhhilFyyJ6ENB7__nY3ivt-uO5y30-kBrcixR_D"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface leading-tight">Sonic Pro Audio</p>
+<p class="text-[10px] text-on-surface-variant font-medium">SKU: SP-99</p>
+</div>
+</div>
+<span class="text-sm font-black">$8.2k</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary" style="width: 62%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Product Three" data-alt="Vibrant red athletic running shoe against a dark grey background with dramatic spotlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg5CLB1nj2wEmuFJ2Jp1Q1Q6dZtEnBIyYgKBQNAQ8a6QJPkl-6wqu5nEqXsU3EpFXldjmcGGaR1PtWHuAeSokt55Qu8QYJzUDj9r05qziMo5sVSv8vF49Wf-NY63N8apobvsk-FDEUixIlr2hXAYXnB8ufdHshFjTNyBVZxHsjknHgTStvEvAsYAaE1QPNQfYTJ9SZW8IQNAD2jeerwqnNWoDs84eEbLI_w-AnDa3tze7z9aMOZv3QTpsjcQ8sXzwxcD_Q3OFhr6Il"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface leading-tight">Apex Runner X</p>
+<p class="text-[10px] text-on-surface-variant font-medium">SKU: AX-20</p>
+</div>
+</div>
+<span class="text-sm font-black">$5.1k</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim" style="width: 45%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
