@@ -1,0 +1,22 @@
+ body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+        }
+
+        body {
+      min-height: max(884px, 100dvh);
+    }
+
+      body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .status-pill-success { background-color: rgba(0, 105, 71, 0.1); color: #006947; }
+        .status-pill-error { background-color: rgba(186, 26, 26, 0.1); color: #ba1a1a; }
+        .status-pill-warning { background-color: rgba(80, 95, 117, 0.1); color: #505f75; }
